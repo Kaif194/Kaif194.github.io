@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mohammed Kaif | Portfolio</title>
+    <!-- Favicon using SVG Data URI with Initials "MK" -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23064e3b'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-size='50' font-weight='bold' fill='%2334d399'%3EMK%3C/text%3E%3C/svg%3E">
+    
+    <!-- Google Fonts: Sora (Headings) + IBM Plex Sans (Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Tailwind Configuration for Theme Customization -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        heading: ['Sora', 'sans-serif'],
+                        body: ['"IBM Plex Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        forest: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            200: '#bbf7d0',
+                            300: '#86efac',
+                            400: '#4ade80',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                            700: '#15803d',
+                            800: '#166534',
+                            900: '#14532d',
+                            950: '#052e16',
+                        },
+                        dark: {
+                            950: '#05070a',
+                            900: '#090d10',
+                            800: '#12181d',
+                            700: '#1e262f',
+                            600: '#2d3744',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'IBM Plex Sans', sans-serif;
+            background-color: #090d10;
+        }
+        h1, h2, h3, h4 {
+            font-family: 'Sora', sans-serif;
+        }
+        /* Custom Accordion Animation Utilities */
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease;
+            opacity: 0;
+        }
+        .accordion-content.open {
+            opacity: 1;
+        }
+        /* Custom Glowing Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #090d10;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #14532d;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #22c55e;
+        }
+
+        /* AI Agent Floating Widget Styles */
+        .chat-transition {
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+        }
+        .pulse-emerald {
+            box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+            animation: pulse-green 2s infinite;
+        }
+        @keyframes pulse-green {
+            0% {
+                transform: scale(0.95);
+                box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+            }
+            70% {
+                transform: scale(1);
+                box-shadow: 0 0 0 12px rgba(16, 185, 129, 0);
+            }
+            100% {
+                transform: scale(0.95);
+                box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+            }
+        }
+    </style>
+</head>
+<body class="text-gray-300 min-h-screen selection:bg-emerald-800 selection:text-white relative overflow-x-hidden">
+
+    <!-- Ambient Background Animation Canvas -->
+    <canvas id="ambientCanvas" class="fixed inset-0 pointer-events-none z-0 opacity-40"></canvas>
+
+    <div class="relative z-10 max-w-4xl mx-auto px-4 py-12 md:py-20 flex flex-col min-h-screen">
+        
+        <!-- Header / Hero Section (MODERNIZED & REFINED) -->
+        <header class="mb-12 md:mb-16 text-center md:text-left relative">
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-950/40 border border-emerald-800/30 text-emerald-400 text-xs font-semibold uppercase tracking-wider mb-6 hover:border-emerald-500/30 transition-all duration-300">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Available for Opportunities
+            </div>
+            
+            <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight text-white mb-6">
+                Mohammed <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-emerald-500 to-teal-300">Kaif</span>
+            </h1>
+
+            <!-- Modern Minimalist Subtitle/Tagline Treatment -->
+            <p class="text-base md:text-lg text-gray-300 font-normal max-w-2xl mb-8 leading-relaxed border-l-2 border-emerald-500/50 pl-4">
+                Computer Science Undergraduate &amp; Aspiring Software Engineer specializing in Intelligent Front-End Interfaces, Scalable Machine Learning Pipelines, and Robust Database Design.
+            </p>
+
+            <div class="flex flex-wrap justify-center md:justify-start gap-3.5 text-sm">
+                <a href="mailto:mkaif2107194@gmail.com" class="group flex items-center gap-2.5 px-4.5 py-2.5 rounded-xl bg-emerald-950/20 border border-emerald-800/30 text-emerald-300 hover:bg-emerald-900/40 hover:border-emerald-500/40 transition-all duration-300 shadow-sm">
+                    <i data-lucide="mail" class="w-4.5 h-4.5 text-emerald-400 group-hover:scale-105 transition-transform"></i> 
+                    <span>mkaif2107194@gmail.com</span>
+                </a>
+                <a href="tel:+919666604411" class="group flex items-center gap-2.5 px-4.5 py-2.5 rounded-xl bg-dark-800/50 border border-dark-700 text-gray-300 hover:border-emerald-600/50 hover:bg-dark-800 transition-all duration-300">
+                    <i data-lucide="phone" class="w-4.5 h-4.5 text-gray-400 group-hover:text-emerald-400 transition-colors"></i> 
+                    <span>+91 96666 04411</span>
+                </a>
+            </div>
+        </header>
+
+        <!-- Tree Accordion Wrapper -->
+        <main class="flex-grow space-y-5">
+
+            <!-- BRANCH 1: ABOUT (Open by Default) -->
+            <div class="accordion-item border border-dark-700 rounded-2xl bg-dark-800/60 backdrop-blur-md overflow-hidden transition-all duration-300 hover:border-emerald-900/60">
+                <button onclick="toggleAccordion(this)" class="w-full flex items-center justify-between p-6 text-left group">
+                    <div class="flex items-center gap-4">
+                        <div class="p-3 rounded-xl bg-emerald-950/50 text-emerald-400 group-hover:bg-emerald-900/30 transition-all">
+                            <i data-lucide="user" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs text-emerald-500 font-mono tracking-wider">01 // PROFILE</span>
+                            <h2 class="text-lg md:text-xl font-bold text-white tracking-wide">About Me</h2>
+                        </div>
+                    </div>
+                    <div class="accordion-icon text-gray-500 group-hover:text-emerald-400 transition-colors">
+                        <i data-lucide="chevron-down" class="w-6 h-6 transform transition-transform duration-300"></i>
+                    </div>
+                </button>
+                <div class="accordion-content open">
+                    <div class="p-6 pt-0 border-t border-dark-700/50 text-gray-300 leading-relaxed space-y-4 text-sm md:text-base">
+                        <p>
+                            I am a highly motivated and detail-oriented Computer Science undergraduate at 
+                            <a href="https://gcet.edu.in/" target="_blank" rel="noopener noreferrer" class="text-emerald-400 hover:text-emerald-300 underline underline-offset-4 decoration-emerald-500/50 hover:decoration-emerald-400 transition-all font-semibold">
+                                Geethanjali College of Engineering and Technology (GCET) <i data-lucide="external-link" class="inline w-3.5 h-3.5 -mt-1 ml-0.5"></i>
+                            </a>, passionate about bridging modern front-end engineering with functional, intelligent database systems and backend scalability. 
+                        </p>
+                        <p>
+                            Through professional internships, I have cultivated a structured approach to solving core programming challenges, designing relational models, and exploring advanced machine learning architectures. I love constructing dynamic, user-first web applications that are as elegant as they are efficient.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BRANCH 2: SKILLS MATRIX -->
+            <div class="accordion-item border border-dark-700 rounded-2xl bg-dark-800/60 backdrop-blur-md overflow-hidden transition-all duration-300 hover:border-emerald-900/60">
+                <button onclick="toggleAccordion(this)" class="w-full flex items-center justify-between p-6 text-left group">
+                    <div class="flex items-center gap-4">
+                        <div class="p-3 rounded-xl bg-emerald-950/50 text-emerald-400 group-hover:bg-emerald-900/30 transition-all">
+                            <i data-lucide="layers" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs text-emerald-500 font-mono tracking-wider">02 // ARSENAL</span>
+                            <h2 class="text-lg md:text-xl font-bold text-white tracking-wide">Technical Skills</h2>
+                        </div>
+                    </div>
+                    <div class="accordion-icon text-gray-500 group-hover:text-emerald-400 transition-colors">
+                        <i data-lucide="chevron-down" class="w-6 h-6 transform transition-transform duration-300"></i>
+                    </div>
+                </button>
+                <div class="accordion-content">
+                    <div class="p-6 pt-0 border-t border-dark-700/50 space-y-6">
+                        <!-- Skills Grid -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-4">
+                            <!-- Programming Languages -->
+                            <div class="space-y-2">
+                                <h3 class="text-xs font-semibold uppercase tracking-wider text-emerald-400 font-mono">Languages</h3>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="px-3 py-1 rounded-lg bg-dark-700 text-sm border border-dark-600 text-gray-200">Python</span>
+                                    <span class="px-3 py-1 rounded-lg bg-dark-700 text-sm border border-dark-600 text-gray-200">Java</span>
+                                    <span class="px-3 py-1 rounded-lg bg-dark-700 text-sm border border-dark-600 text-gray-200">C</span>
+                                </div>
+                            </div>
+                            <!-- Web Technologies -->
+                            <div class="space-y-2">
+                                <h3 class="text-xs font-semibold uppercase tracking-wider text-emerald-400 font-mono">Web Stack</h3>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="px-3 py-1 rounded-lg bg-dark-700 text-sm border border-dark-600 text-gray-200">HTML5</span>
+                                    <span class="px-3 py-1 rounded-lg bg-dark-700 text-sm border border-dark-600 text-gray-200">CSS3</span>
+                                    <span class="px-3 py-1 rounded-lg bg-dark-700 text-sm border border-dark-600 text-gray-200">JavaScript (ES6+)</span>
+                                    <span class="px-3 py-1 rounded-lg bg-dark-700 text-sm border border-dark-600 text-gray-200">Tailwind CSS</span>
+                                </div>
+                            </div>
+                            <!-- Databases -->
+                            <div class="space-y-2">
+                                <h3 class="text-xs font-semibold uppercase tracking-wider text-emerald-400 font-mono">Databases &amp; Warehousing</h3>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="px-3 py-1 rounded-lg bg-dark-700 text-sm border border-dark-600 text-gray-200">MySQL</span>
+                                    <span class="px-3 py-1 rounded-lg bg-dark-700 text-sm border border-dark-600 text-gray-200">PostgreSQL</span>
+                                    <span class="px-3 py-1 rounded-lg bg-dark-700 text-sm border border-dark-600 text-gray-200">SQL Admin</span>
+                                </div>
+                            </div>
+                            <!-- Data & ML -->
+                            <div class="space-y-2">
+                                <h3 class="text-xs font-semibold uppercase tracking-wider text-emerald-400 font-mono">Data Science &amp; AI</h3>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="px-3 py-1 rounded-lg bg-emerald-950/40 border border-emerald-900/30 text-emerald-300 text-sm font-semibold">TensorFlow</span>
+                                    <span class="px-3 py-1 rounded-lg bg-emerald-950/40 border border-emerald-900/30 text-emerald-300 text-sm font-semibold">scikit-learn</span>
+                                    <span class="px-3 py-1 rounded-lg bg-dark-700 text-sm border border-dark-600 text-gray-200">Pandas</span>
+                                    <span class="px-3 py-1 rounded-lg bg-dark-700 text-sm border border-dark-600 text-gray-200">NumPy</span>
+                                    <span class="px-3 py-1 rounded-lg bg-dark-700 text-sm border border-dark-600 text-gray-200">Power BI</span>
+                                    <span class="px-3 py-1 rounded-lg bg-dark-700 text-sm border border-dark-600 text-gray-200">Excel</span>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Tools -->
+                        <div class="pt-4 border-t border-dark-700/30">
+                            <h3 class="text-xs font-semibold uppercase tracking-wider text-emerald-400 font-mono mb-2">Tools &amp; Environments</h3>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1 rounded-lg bg-emerald-950/20 border border-emerald-900/40 text-emerald-300 text-sm">Git</span>
+                                <span class="px-3 py-1 rounded-lg bg-emerald-950/20 border border-emerald-900/40 text-emerald-300 text-sm">GitHub</span>
+                                <span class="px-3 py-1 rounded-lg bg-emerald-950/20 border border-emerald-900/40 text-emerald-300 text-sm">Vercel</span>
+                                <span class="px-3 py-1 rounded-lg bg-emerald-950/20 border border-emerald-900/40 text-emerald-300 text-sm">Linux (Basic)</span>
+                                <span class="px-3 py-1 rounded-lg bg-emerald-950/20 border border-emerald-900/40 text-emerald-300 text-sm">Windows</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BRANCH 3: PROJECTS -->
+            <div class="accordion-item border border-dark-700 rounded-2xl bg-dark-800/60 backdrop-blur-md overflow-hidden transition-all duration-300 hover:border-emerald-900/60">
+                <button onclick="toggleAccordion(this)" class="w-full flex items-center justify-between p-6 text-left group">
+                    <div class="flex items-center gap-4">
+                        <div class="p-3 rounded-xl bg-emerald-950/50 text-emerald-400 group-hover:bg-emerald-900/30 transition-all">
+                            <i data-lucide="terminal" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs text-emerald-500 font-mono tracking-wider">03 // ENGINEERING</span>
+                            <h2 class="text-lg md:text-xl font-bold text-white tracking-wide">Featured Projects</h2>
+                        </div>
+                    </div>
+                    <div class="accordion-icon text-gray-500 group-hover:text-emerald-400 transition-colors">
+                        <i data-lucide="chevron-down" class="w-6 h-6 transform transition-transform duration-300"></i>
+                    </div>
+                </button>
+                <div class="accordion-content">
+                    <div class="p-6 pt-0 border-t border-dark-700/50 space-y-6">
+                        
+                        <!-- Project 1 -->
+                        <div class="group/proj p-5 rounded-xl bg-dark-900 border border-dark-700 hover:border-emerald-800/50 transition-all duration-300 mt-4">
+                            <div class="flex justify-between items-start gap-4 mb-2">
+                                <h3 class="text-lg font-bold text-white group-hover/proj:text-emerald-400 transition-colors">Vyom AI — Voice E-Commerce</h3>
+                                <span class="px-2.5 py-0.5 rounded text-xs font-mono bg-emerald-950 text-emerald-400 border border-emerald-900">Machine Learning</span>
+                            </div>
+                            <p class="text-sm text-gray-400 leading-relaxed mb-4">
+                                Developed an interactive, responsive E-commerce storefront integrated with an intelligent NLP voice assistant module. Users can navigate, search, and manage products natively using spoken voice commands.
+                            </p>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="text-xs font-mono bg-dark-800 px-2 py-1 rounded text-gray-400">Python</span>
+                                <span class="text-xs font-mono bg-dark-800 px-2 py-1 rounded text-gray-400">NLP</span>
+                                <span class="text-xs font-mono bg-dark-800 px-2 py-1 rounded text-gray-400">Web Speech API</span>
+                                <span class="text-xs font-mono bg-dark-800 px-2 py-1 rounded text-gray-400">Tailwind CSS</span>
+                            </div>
+                        </div>
+
+                        <!-- Project 2 -->
+                        <div class="group/proj p-5 rounded-xl bg-dark-900 border border-dark-700 hover:border-emerald-800/50 transition-all duration-300">
+                            <div class="flex justify-between items-start gap-4 mb-2">
+                                <h3 class="text-lg font-bold text-white group-hover/proj:text-emerald-400 transition-colors">Vidya Guide — AI Learning Companion</h3>
+                                <span class="px-2.5 py-0.5 rounded text-xs font-mono bg-emerald-950 text-emerald-400 border border-emerald-900">EdTech / AI</span>
+                            </div>
+                            <p class="text-sm text-gray-400 leading-relaxed mb-4">
+                                Created and successfully deployed a responsive, personalized educational web platform facilitating modular structured pathways, integrated quizzes, and AI-guided learning routines.
+                            </p>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="text-xs font-mono bg-dark-800 px-2 py-1 rounded text-gray-400">HTML5</span>
+                                <span class="text-xs font-mono bg-dark-800 px-2 py-1 rounded text-gray-400">CSS3</span>
+                                <span class="text-xs font-mono bg-dark-800 px-2 py-1 rounded text-gray-400">JavaScript</span>
+                                <span class="text-xs font-mono bg-dark-800 px-2 py-1 rounded text-gray-400">Vercel</span>
+                            </div>
+                            <div class="flex gap-4">
+                                <a href="https://github.com/Kaif194" target="_blank" class="text-xs flex items-center gap-1.5 text-gray-400 hover:text-emerald-400 transition-colors font-mono">
+                                    <i data-lucide="github" class="w-3.5 h-3.5"></i> Repository
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Project 3 (UPDATED DATABASE ENGINE) -->
+                        <div class="group/proj p-5 rounded-xl bg-dark-900 border border-dark-700 hover:border-emerald-800/50 transition-all duration-300">
+                            <div class="flex justify-between items-start gap-4 mb-2">
+                                <h3 class="text-lg font-bold text-white group-hover/proj:text-emerald-400 transition-colors">Gym Management System</h3>
+                                <span class="px-2.5 py-0.5 rounded text-xs font-mono bg-emerald-950 text-emerald-400 border border-emerald-900">Desktop App</span>
+                            </div>
+                            <p class="text-sm text-gray-400 leading-relaxed mb-4">
+                                Engineered a secure modular Java desktop solution addressing core registration routines, optimized database schema indexing for subscribers, financial records tracking, and physical layout schedules.
+                            </p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="text-xs font-mono bg-dark-800 px-2 py-1 rounded text-gray-400">Java</span>
+                                <span class="text-xs font-mono bg-dark-800 px-2 py-1 rounded text-gray-400">Swing GUI</span>
+                                <span class="text-xs font-mono bg-emerald-950/50 border border-emerald-800/40 text-emerald-400 px-2 py-1 rounded">MySQL</span>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- BRANCH 4: EDUCATION -->
+            <div class="accordion-item border border-dark-700 rounded-2xl bg-dark-800/60 backdrop-blur-md overflow-hidden transition-all duration-300 hover:border-emerald-900/60">
+                <button onclick="toggleAccordion(this)" class="w-full flex items-center justify-between p-6 text-left group">
+                    <div class="flex items-center gap-4">
+                        <div class="p-3 rounded-xl bg-emerald-950/50 text-emerald-400 group-hover:bg-emerald-900/30 transition-all">
+                            <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs text-emerald-500 font-mono tracking-wider">04 // EDUCATION & DSA</span>
+                            <h2 class="text-lg md:text-xl font-bold text-white tracking-wide">Education &amp; DSA Training</h2>
+                        </div>
+                    </div>
+                    <div class="accordion-icon text-gray-500 group-hover:text-emerald-400 transition-colors">
+                        <i data-lucide="chevron-down" class="w-6 h-6 transform transition-transform duration-300"></i>
+                    </div>
+                </button>
+                <div class="accordion-content">
+                    <div class="p-6 pt-0 border-t border-dark-700/50 space-y-6">
+                        
+                        <!-- Main Education Card -->
+                        <div class="mt-4 p-5 rounded-xl bg-dark-900 border border-dark-700 relative overflow-hidden group/edu">
+                            <div class="absolute top-0 right-0 w-24 h-24 bg-emerald-500/5 rounded-full blur-xl group-hover/edu:bg-emerald-500/10 transition-all"></div>
+                            <div class="flex justify-between items-start flex-wrap gap-2 mb-2">
+                                <h3 class="text-base font-bold text-white">B.Tech in Computer Science and Engineering</h3>
+                                <span class="px-2.5 py-0.5 rounded-full text-xs font-mono bg-emerald-950/60 text-emerald-400 border border-emerald-900">CGPA: 8.88</span>
+                            </div>
+                            <p class="text-sm text-gray-300">
+                                <a href="https://gcet.edu.in/" target="_blank" class="hover:text-emerald-400 hover:underline transition-colors">Geethanjali College of Engineering and Technology (GCET)</a>
+                            </p>
+                            <p class="text-xs text-gray-500 mt-1">Graduation: Class of 2027 • Hyderabad</p>
+                        </div>
+
+                        <!-- Highlights & Advanced Training (SMART INTERVIEWS DSA HIGHLIGHTED) -->
+                        <div class="p-5 rounded-xl bg-dark-900/70 border border-emerald-900/20">
+                            <h4 class="text-xs font-bold font-mono text-emerald-400 uppercase tracking-widest mb-3.5 flex items-center gap-2">
+                                <i data-lucide="check-square" class="w-4 h-4"></i> Elite Algorithmic Training
+                            </h4>
+                            <div class="flex items-start gap-4">
+                                <div class="p-2.5 rounded-xl bg-emerald-950/50 border border-emerald-800/40 text-emerald-400">
+                                    <i data-lucide="cpu" class="w-5 h-5"></i>
+                                </div>
+                                <div class="space-y-1">
+                                    <h3 class="text-sm md:text-base font-bold text-white">Data Structures &amp; Algorithms (DSA)</h3>
+                                    <p class="text-xs font-semibold text-emerald-400 font-mono">Completed via Smart Interviews</p>
+                                    <p class="text-xs md:text-sm text-gray-400 leading-relaxed pt-1">
+                                        Extensive professional-grade program targeting advanced spatial-complexity optimizations, recursive dynamic programming, complex tree/graph layouts, and high-frequency live problem-solving templates.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- BRANCH 5: INTERNSHIPS -->
+            <div class="accordion-item border border-dark-700 rounded-2xl bg-dark-800/60 backdrop-blur-md overflow-hidden transition-all duration-300 hover:border-emerald-900/60">
+                <button onclick="toggleAccordion(this)" class="w-full flex items-center justify-between p-6 text-left group">
+                    <div class="flex items-center gap-4">
+                        <div class="p-3 rounded-xl bg-emerald-950/50 text-emerald-400 group-hover:bg-emerald-900/30 transition-all">
+                            <i data-lucide="briefcase" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs text-emerald-500 font-mono tracking-wider">05 // EXPERIENCE</span>
+                            <h2 class="text-lg md:text-xl font-bold text-white tracking-wide">Internships</h2>
+                        </div>
+                    </div>
+                    <div class="accordion-icon text-gray-500 group-hover:text-emerald-400 transition-colors">
+                        <i data-lucide="chevron-down" class="w-6 h-6 transform transition-transform duration-300"></i>
+                    </div>
+                </button>
+                <div class="accordion-content">
+                    <div class="p-6 pt-0 border-t border-dark-700/50 space-y-6">
+                        
+                        <!-- Internship 1 -->
+                        <div class="relative pl-6 border-l border-emerald-800/50 space-y-2 mt-4">
+                            <div class="absolute -left-1.5 top-1.5 w-3 h-3 rounded-full bg-emerald-500 ring-4 ring-emerald-950"></div>
+                            <div class="flex flex-wrap justify-between items-start gap-1">
+                                <h3 class="text-base font-bold text-white">AI Intern</h3>
+                                <span class="text-xs font-mono text-emerald-400 bg-emerald-950/50 px-2 py-0.5 rounded border border-emerald-900/30">May 2025 - June 2025</span>
+                            </div>
+                            <p class="text-sm font-medium text-emerald-300">Agnirva AI</p>
+                            <p class="text-sm text-gray-400 leading-relaxed">
+                                Orchestrated automated pipelines combining ChatGPT, Canva AI, and Runway resources. Crafted a functional AI-powered project dedicated to sustainable agriculture, content automation, and interactive visual generation.
+                            </p>
+                        </div>
+
+                        <!-- Internship 2 -->
+                        <div class="relative pl-6 border-l border-emerald-800/50 space-y-2">
+                            <div class="absolute -left-1.5 top-1.5 w-3 h-3 rounded-full bg-emerald-500 ring-4 ring-emerald-950"></div>
+                            <div class="flex flex-wrap justify-between items-start gap-1">
+                                <h3 class="text-base font-bold text-white">Web Technologies Intern</h3>
+                                <span class="text-xs font-mono text-emerald-400 bg-emerald-950/50 px-2 py-0.5 rounded border border-emerald-900/30">March 2025 - April 2025</span>
+                            </div>
+                            <p class="text-sm font-medium text-emerald-300">Techsonix Solutions</p>
+                            <p class="text-sm text-gray-400 leading-relaxed">
+                                Developed production-ready, fully responsive web layouts using structural HTML, utility CSS, and native ES6 JavaScript APIs. Optimized rendering loops and integrated modular REST APIs.
+                            </p>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- BRANCH 6: CREDENTIALS & CERTIFICATIONS -->
+            <div class="accordion-item border border-dark-700 rounded-2xl bg-dark-800/60 backdrop-blur-md overflow-hidden transition-all duration-300 hover:border-emerald-900/60">
+                <button onclick="toggleAccordion(this)" class="w-full flex items-center justify-between p-6 text-left group">
+                    <div class="flex items-center gap-4">
+                        <div class="p-3 rounded-xl bg-emerald-950/50 text-emerald-400 group-hover:bg-emerald-900/30 transition-all">
+                            <i data-lucide="award" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs text-emerald-500 font-mono tracking-wider">06 // TIMELINE</span>
+                            <h2 class="text-lg md:text-xl font-bold text-white tracking-wide">Credentials &amp; Certifications</h2>
+                        </div>
+                    </div>
+                    <div class="accordion-icon text-gray-500 group-hover:text-emerald-400 transition-colors">
+                        <i data-lucide="chevron-down" class="w-6 h-6 transform transition-transform duration-300"></i>
+                    </div>
+                </button>
+                <div class="accordion-content">
+                    <div class="p-6 pt-0 border-t border-dark-700/50 space-y-6">
+                        
+                        <!-- Credentials Grid -->
+                        <div class="space-y-3 mt-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                
+                                <div class="flex items-center gap-3 p-3 rounded-lg bg-dark-900 border border-dark-700/50 hover:border-emerald-900/50 transition-colors">
+                                    <div class="text-emerald-400"><i data-lucide="award" class="w-5 h-5"></i></div>
+                                    <div>
+                                        <h4 class="text-sm font-semibold text-white">Smart Interviews DSA</h4>
+                                        <p class="text-xs text-gray-500">Advanced Algorithmic Practice</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-center gap-3 p-3 rounded-lg bg-dark-900 border border-dark-700/50 hover:border-emerald-900/50 transition-colors">
+                                    <div class="text-emerald-400"><i data-lucide="award" class="w-5 h-5"></i></div>
+                                    <div>
+                                        <h4 class="text-sm font-semibold text-white">Java Programming</h4>
+                                        <p class="text-xs text-gray-500">Oracle Certified Academy</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-center gap-3 p-3 rounded-lg bg-dark-900 border border-dark-700/50 hover:border-emerald-900/50 transition-colors">
+                                    <div class="text-emerald-400"><i data-lucide="award" class="w-5 h-5"></i></div>
+                                    <div>
+                                        <h4 class="text-sm font-semibold text-white">SQL Administration</h4>
+                                        <p class="text-xs text-gray-500">Oracle</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-center gap-3 p-3 rounded-lg bg-dark-900 border border-dark-700/50 hover:border-emerald-900/50 transition-colors">
+                                    <div class="text-emerald-400"><i data-lucide="award" class="w-5 h-5"></i></div>
+                                    <div>
+                                        <h4 class="text-sm font-semibold text-white">Python Programming</h4>
+                                        <p class="text-xs text-gray-500">NPTEL Certified</p>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- BRANCH 7: PROFILES & CONTACT -->
+            <div class="accordion-item border border-dark-700 rounded-2xl bg-dark-800/60 backdrop-blur-md overflow-hidden transition-all duration-300 hover:border-emerald-900/60">
+                <button onclick="toggleAccordion(this)" class="w-full flex items-center justify-between p-6 text-left group">
+                    <div class="flex items-center gap-4">
+                        <div class="p-3 rounded-xl bg-emerald-950/50 text-emerald-400 group-hover:bg-emerald-900/30 transition-all">
+                            <i data-lucide="code-2" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs text-emerald-500 font-mono tracking-wider">07 // CONNECTION</span>
+                            <h2 class="text-lg md:text-xl font-bold text-white tracking-wide">Coding Profiles &amp; Contact</h2>
+                        </div>
+                    </div>
+                    <div class="accordion-icon text-gray-500 group-hover:text-emerald-400 transition-colors">
+                        <i data-lucide="chevron-down" class="w-6 h-6 transform transition-transform duration-300"></i>
+                    </div>
+                </button>
+                <div class="accordion-content">
+                    <div class="p-6 pt-0 border-t border-dark-700/50 space-y-8">
+                        
+                        <!-- Coding Platforms -->
+                        <div class="space-y-3 mt-4">
+                            <h3 class="text-xs font-semibold uppercase tracking-wider text-emerald-400 font-mono">Platform Directories</h3>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                
+                                <a href="https://leetcode.com/kaif194" target="_blank" class="flex items-center gap-3 p-3.5 rounded-xl bg-dark-900 border border-dark-700 hover:border-amber-500/40 hover:bg-amber-950/10 transition-all duration-300 group/platform">
+                                    <div class="text-amber-500 group-hover/platform:scale-110 transition-transform"><i data-lucide="code" class="w-5 h-5"></i></div>
+                                    <div>
+                                        <h4 class="text-sm font-semibold text-white">LeetCode</h4>
+                                        <p class="text-xs text-gray-500">@kaif194</p>
+                                    </div>
+                                </a>
+
+                                <a href="https://www.hackerrank.com/profile/kaif194" target="_blank" class="flex items-center gap-3 p-3.5 rounded-xl bg-dark-900 border border-dark-700 hover:border-emerald-500/40 hover:bg-emerald-950/10 transition-all duration-300 group/platform">
+                                    <div class="text-emerald-500 group-hover/platform:scale-110 transition-transform"><i data-lucide="terminal" class="w-5 h-5"></i></div>
+                                    <div>
+                                        <h4 class="text-sm font-semibold text-white">HackerRank</h4>
+                                        <p class="text-xs text-gray-500">@kaif194</p>
+                                    </div>
+                                </a>
+
+                                <a href="https://www.codechef.com/users/kaif18" target="_blank" class="flex items-center gap-3 p-3.5 rounded-xl bg-dark-900 border border-dark-700 hover:border-orange-500/40 hover:bg-orange-950/10 transition-all duration-300 group/platform">
+                                    <div class="text-orange-500 group-hover/platform:scale-110 transition-transform"><i data-lucide="award" class="w-5 h-5"></i></div>
+                                    <div>
+                                        <h4 class="text-sm font-semibold text-white">CodeChef</h4>
+                                        <p class="text-xs text-gray-500">@kaif18</p>
+                                    </div>
+                                </a>
+
+                            </div>
+                        </div>
+
+                        <!-- Direct Reach Channels -->
+                        <div class="space-y-3 pt-6 border-t border-dark-700/50">
+                            <h3 class="text-xs font-semibold uppercase tracking-wider text-emerald-400 font-mono">Let's Connect</h3>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <a href="https://github.com/Kaif194" target="_blank" class="flex items-center gap-4 p-4 rounded-xl bg-dark-900/50 border border-dark-700 hover:border-emerald-500/40 transition-all duration-300">
+                                    <div class="p-3 rounded-lg bg-dark-800 text-gray-300"><i data-lucide="github" class="w-6 h-6"></i></div>
+                                    <div>
+                                        <p class="text-xs text-gray-500">CODEBASE REPOSITORY</p>
+                                        <span class="text-sm font-bold text-white hover:text-emerald-400 transition-colors">@Kaif194</span>
+                                    </div>
+                                </a>
+                                <a href="https://www.linkedin.com/in/mohammed-kaif-95905528b" target="_blank" class="flex items-center gap-4 p-4 rounded-xl bg-dark-900/50 border border-dark-700 hover:border-emerald-500/40 transition-all duration-300">
+                                    <div class="p-3 rounded-lg bg-dark-800 text-sky-400"><i data-lucide="linkedin" class="w-6 h-6"></i></div>
+                                    <div>
+                                        <p class="text-xs text-gray-500">PROFESSIONAL NETWORKING</p>
+                                        <span class="text-sm font-bold text-white hover:text-emerald-400 transition-colors">Mohammed Kaif</span>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </main>
+
+        <!-- Extracurricular Highlights -->
+        <section class="mt-8 p-6 rounded-2xl bg-emerald-950/20 border border-emerald-900/40 text-center flex flex-col md:flex-row items-center justify-between gap-4">
+            <div class="text-left">
+                <h3 class="text-white font-bold text-base flex items-center gap-2">
+                    <i data-lucide="sparkles" class="w-5 h-5 text-emerald-400"></i> Hackathon Runner
+                </h3>
+                <p class="text-xs text-gray-400 mt-1 max-w-xl">
+                    Participated in <strong class="text-emerald-300">Geenovate</strong>, a 36-hour national-level hackathon. Worked on full-stack application development and real-time structured problem solving in a competitive fast-paced sprint.
+                </p>
+            </div>
+            <div class="px-4 py-2 rounded-lg bg-emerald-900/30 border border-emerald-700/30 text-emerald-300 text-xs font-mono">
+                36 HRS Active Run
+            </div>
+        </section>
+
+        <!-- Dynamic Footer -->
+        <footer class="mt-16 text-center text-xs text-gray-600 border-t border-dark-800 pt-8">
+            <p>© 2026 Mohammed Kaif. Crafted with precision using Tailwind &amp; Vanilla Interactive JS.</p>
+        </footer>
+
+    </div>
+
+    <!-- Floating AI Recruiter Button -->
+    <div class="fixed bottom-6 right-6 z-50">
+        <button id="aiAgentBtn" onclick="toggleAIChat()" class="pulse-emerald flex items-center justify-center w-14 h-14 rounded-full bg-gradient-to-tr from-emerald-600 to-teal-400 text-white shadow-2xl hover:scale-110 active:scale-95 transition-all duration-300 relative group">
+            <i data-lucide="bot" class="w-6 h-6 animate-bounce"></i>
+            <span class="absolute right-16 top-1/2 -translate-y-1/2 px-3 py-1.5 rounded-lg bg-dark-800 border border-emerald-800/50 text-emerald-300 text-xs font-mono font-semibold whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none shadow-lg">Chat with Kaif's AI Agent</span>
+        </button>
+    </div>
+
+    <!-- AI Agent Chat Modal Panel -->
+    <div id="aiChatPanel" class="fixed bottom-24 right-6 w-[92vw] sm:w-[400px] h-[550px] rounded-2xl bg-dark-800 border border-emerald-900/50 shadow-2xl flex flex-col z-50 chat-transition translate-y-10 opacity-0 pointer-events-none">
+        
+        <!-- Chat Header -->
+        <div class="flex items-center justify-between p-4 bg-dark-900 border-b border-dark-700 rounded-t-2xl">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-emerald-950/80 border border-emerald-800/40 flex items-center justify-center text-emerald-400">
+                    <i data-lucide="sparkles" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h3 class="text-sm font-bold text-white flex items-center gap-1.5">
+                        Kaif's Copilot <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    </h3>
+                    <p class="text-xs text-emerald-500 font-mono">Gemini-3-Flash Powered</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2">
+                <!-- API Key Config Cog Icon -->
+                <button onclick="toggleKeyInput()" class="text-gray-400 hover:text-white transition-colors p-1.5 rounded-lg hover:bg-dark-800" title="Configure API Key">
+                    <i data-lucide="settings" class="w-4 h-4"></i>
+                </button>
+                <button onclick="toggleAIChat()" class="text-gray-400 hover:text-white transition-colors p-1.5 rounded-lg hover:bg-dark-800">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Optional External API Key Panel -->
+        <div id="keyConfigPanel" class="hidden p-3 bg-dark-950 border-b border-dark-700 text-xs space-y-2">
+            <div class="flex justify-between items-center text-gray-400">
+                <span class="font-mono text-[10px]">GEMINI_API_KEY (Optional override)</span>
+                <button onclick="toggleKeyInput()" class="text-emerald-400 hover:underline">Close</button>
+            </div>
+            <div class="flex gap-2">
+                <input type="password" id="customApiKey" placeholder="Paste your Gemini API Key..." class="flex-1 px-3 py-1.5 rounded bg-dark-800 border border-dark-700 text-white placeholder-gray-600 focus:outline-none focus:border-emerald-500 font-mono text-xs">
+                <button onclick="saveApiKey()" class="px-3 py-1.5 bg-emerald-800 hover:bg-emerald-700 text-white font-bold rounded transition-colors">Save</button>
+            </div>
+            <p class="text-[10px] text-gray-500 leading-relaxed">Canvas injects a key natively, but you can override this for standalone runs.</p>
+        </div>
+
+        <!-- Chat Conversation Screen -->
+        <div id="chatHistory" class="flex-1 overflow-y-auto p-4 space-y-4 scroll-smooth">
+            <!-- AI Welcome Message -->
+            <div class="flex gap-3 max-w-[85%]">
+                <div class="w-8 h-8 rounded-lg bg-emerald-950 flex items-center justify-center text-emerald-400 flex-shrink-0">
+                    <i data-lucide="bot" class="w-4 h-4"></i>
+                </div>
+                <div class="bg-dark-900 border border-dark-700 p-3 rounded-2xl rounded-tl-none">
+                    <p class="text-xs text-gray-300 leading-relaxed">
+                        Hi there! I am Kaif's virtual recruiter twin. Ask me about his software projects, advanced Smart Interviews DSA training, academic achievements, or search skills! 🎤
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Suggestion Chips -->
+        <div id="suggestionChips" class="px-4 py-2 flex flex-wrap gap-1.5 border-t border-dark-750 bg-dark-900/40">
+            <button onclick="sendSuggestion('Tell me about his Smart Interviews DSA preparation')" class="text-[11px] bg-dark-700/50 hover:bg-emerald-950/40 border border-dark-600 hover:border-emerald-800/40 px-2.5 py-1 rounded-full text-gray-400 hover:text-emerald-300 transition-all font-mono">Smart Interviews DSA</button>
+            <button onclick="sendSuggestion('What Machine Learning skills does Kaif have?')" class="text-[11px] bg-dark-700/50 hover:bg-emerald-950/40 border border-dark-600 hover:border-emerald-800/40 px-2.5 py-1 rounded-full text-gray-400 hover:text-emerald-300 transition-all font-mono">TensorFlow &amp; ML Skills</button>
+            <button onclick="sendSuggestion('Tell me about the Gym Management System')" class="text-[11px] bg-dark-700/50 hover:bg-emerald-950/40 border border-dark-600 hover:border-emerald-800/40 px-2.5 py-1 rounded-full text-gray-400 hover:text-emerald-300 transition-all font-mono">Gym App (MySQL)</button>
+        </div>
+
+        <!-- Input Actions Console -->
+        <div class="p-3 bg-dark-900 border-t border-dark-700 flex items-center gap-2 rounded-b-2xl">
+            <!-- Voice Input Button -->
+            <button id="voiceBtn" onclick="toggleVoiceInput()" class="w-10 h-10 rounded-xl bg-dark-800 border border-dark-700 text-gray-400 hover:text-emerald-400 hover:border-emerald-800/50 transition-all flex items-center justify-center relative" title="Speak to agent">
+                <i id="micIcon" data-lucide="mic" class="w-4 h-4"></i>
+                <span id="voiceStatus" class="hidden absolute -top-1 -right-1 w-2.5 h-2.5 bg-red-500 rounded-full animate-ping"></span>
+            </button>
+            <input type="text" id="chatInput" onkeydown="handleInputKey(event)" placeholder="Ask his AI Twin a question..." class="flex-1 h-10 px-3 bg-dark-800 border border-dark-700 rounded-xl text-white text-sm focus:outline-none focus:border-emerald-500 transition-colors">
+            <button onclick="sendMessage()" class="w-10 h-10 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white flex items-center justify-center transition-all shadow-md">
+                <i data-lucide="send" class="w-4 h-4"></i>
+            </button>
+        </div>
+
+    </div>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // System prompt training the Gemini Agent explicitly on Kaif's resume data
+        const systemPrompt = `You are a professional, confident, and polite AI Portfolio Assistant speaking on behalf of Mohammed Kaif, a Computer Science Undergraduate (B.Tech, Class of 2027) at Geethanjali College of Engineering and Technology (GCET).
+You must answer concisely based solely on his official credentials:
+- CGPA: 8.88
+- Email: mkaif2107194@gmail.com
+- Phone: +91 96666 04411
+- Official College Site: https://gcet.edu.in/
+- Main Core Stack: Python, Java, C, Machine Learning, TensorFlow, scikit-learn, Web Technologies (HTML, CSS, JavaScript, Tailwind), and Relational Databases (MySQL, PostgreSQL).
+- Key Projects:
+  1. Vyom AI (Voice E-Commerce): Natural Language Processing storefront controlled by dynamic voice commands.
+  2. Vidya Guide (AI Learning Companion): Personalized dynamic curricula, quizzes, and micro-courses hosted on Vercel.
+  3. Gym Management System: Java Swing frontend with a MySQL database registry (migrated/optimized for MySQL).
+- Professional Internships:
+  1. Agnirva AI (May-June 2025): Developed AI automation workflows leveraging generative AI for sustainable agriculture.
+  2. Techsonix Solutions (March-April 2025): Crafted highly responsive web platforms utilizing native APIs.
+- Extra Info: Participated in Geenovate 36-hour National Hackathon. 
+- Algorithmic training: Holds elite training in Data Structures & Algorithms (DSA) through Smart Interviews. Also holds certifications in Smart Interviews DSA, Oracle Java, Oracle SQL, and NPTEL Python.
+
+Rule: Keep your responses professional and under 4-5 sentences. Bold important words. If asked about contact details, suggest they drop him an email!`;
+
+        let chatHistory = [];
+        let aiTwinIsOpen = false;
+        let isListening = false;
+        let recognition = null;
+
+        // Automatically initialize browser Speech Recognition API
+        if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            recognition = new SpeechRecognition();
+            recognition.continuous = false;
+            recognition.interimResults = false;
+            recognition.lang = 'en-US';
+
+            recognition.onstart = () => {
+                isListening = true;
+                document.getElementById('micIcon').classList.add('text-red-500');
+                document.getElementById('voiceStatus').classList.remove('hidden');
+                document.getElementById('chatInput').placeholder = "Listening closely...";
+            };
+
+            recognition.onresult = (event) => {
+                const speechToText = event.results[0][0].transcript;
+                document.getElementById('chatInput').value = speechToText;
+            };
+
+            recognition.onerror = (e) => {
+                console.error("Speech Recognition Error:", e);
+                stopListening();
+            };
+
+            recognition.onend = () => {
+                stopListening();
+                // Auto send once user stops speaking
+                const inputVal = document.getElementById('chatInput').value.trim();
+                if (inputVal.length > 0) {
+                    sendMessage();
+                }
+            };
+        }
+
+        function stopListening() {
+            isListening = false;
+            document.getElementById('micIcon').classList.remove('text-red-500');
+            document.getElementById('voiceStatus').classList.add('hidden');
+            document.getElementById('chatInput').placeholder = "Ask his AI Twin a question...";
+        }
+
+        function toggleVoiceInput() {
+            if (!recognition) {
+                alert("Speech recognition is not supported in this browser version. Try Chrome or Safari!");
+                return;
+            }
+            if (isListening) {
+                recognition.stop();
+            } else {
+                recognition.start();
+            }
+        }
+
+        // Handle Chat Drawer Opening
+        function toggleAIChat() {
+            const panel = document.getElementById('aiChatPanel');
+            aiTwinIsOpen = !aiTwinIsOpen;
+            if (aiTwinIsOpen) {
+                panel.classList.remove('pointer-events-none', 'translate-y-10', 'opacity-0');
+                panel.classList.add('translate-y-0', 'opacity-100');
+            } else {
+                panel.classList.add('pointer-events-none', 'translate-y-10', 'opacity-0');
+                panel.classList.remove('translate-y-0', 'opacity-100');
+                if (isListening) recognition.stop();
+            }
+        }
+
+        function toggleKeyInput() {
+            const keyPanel = document.getElementById('keyConfigPanel');
+            keyPanel.classList.toggle('hidden');
+        }
+
+        function saveApiKey() {
+            const keyVal = document.getElementById('customApiKey').value.trim();
+            if (keyVal) {
+                localStorage.setItem('GEMINI_PORTFOLIO_KEY', keyVal);
+                alert("API key updated successfully! Ready for LLM conversations.");
+                toggleKeyInput();
+            }
+        }
+
+        // Suggestion Chip Triggers
+        function sendSuggestion(text) {
+            document.getElementById('chatInput').value = text;
+            sendMessage();
+        }
+
+        function handleInputKey(e) {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        }
+
+        async function sendMessage() {
+            const inputField = document.getElementById('chatInput');
+            const messageText = inputField.value.trim();
+            if (!messageText) return;
+
+            // Clear Input
+            inputField.value = '';
+
+            // Render User Bubble
+            renderBubble(messageText, 'user');
+
+            // Render Bot Loading Skeleton
+            const loadingId = 'loading-' + Date.now();
+            renderLoadingBubble(loadingId);
+
+            // Record client message in context history
+            chatHistory.push({
+                role: 'user',
+                parts: [{ text: messageText }]
+            });
+
+            // Retrieve Key (Injected default key for Canvas, or localStorage override)
+            let apiKey = localStorage.getItem('GEMINI_PORTFOLIO_KEY') || ""; 
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+            // Exponential Backoff Fetch Execution
+            let attempts = 0;
+            const maxAttempts = 3;
+            let success = false;
+            let finalResponseText = "I ran into a small connectivity hurdle calling my brain. Let's try again in a moment!";
+
+            while (attempts < maxAttempts && !success) {
+                try {
+                    const response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            contents: chatHistory,
+                            systemInstruction: {
+                                parts: [{ text: systemPrompt }]
+                            }
+                        })
+                    });
+
+                    if (response.ok) {
+                        const result = await response.json();
+                        const candidate = result.candidates?.[0];
+                        if (candidate && candidate.content?.parts?.[0]?.text) {
+                            finalResponseText = candidate.content.parts[0].text;
+                            success = true;
+                        }
+                    } else {
+                        // Throttled or unauthorized - backoff
+                        attempts++;
+                        await new Promise(resolve => setTimeout(resolve, Math.pow(2, attempts) * 1000));
+                    }
+                } catch (err) {
+                    attempts++;
+                    await new Promise(resolve => setTimeout(resolve, Math.pow(2, attempts) * 1000));
+                }
+            }
+
+            // Remove Loading Skeleton & render AI twin response
+            removeBubble(loadingId);
+            renderBubble(finalResponseText, 'model');
+
+            // Save AI output to chat history context
+            chatHistory.push({
+                role: 'model',
+                parts: [{ text: finalResponseText }]
+            });
+        }
+
+        function renderBubble(text, sender) {
+            const chatBox = document.getElementById('chatHistory');
+            const container = document.createElement('div');
+            container.className = `flex gap-3 max-w-[85%] ${sender === 'user' ? 'ml-auto flex-row-reverse' : ''}`;
+
+            const iconDiv = document.createElement('div');
+            iconDiv.className = `w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 ${sender === 'user' ? 'bg-emerald-800 text-white' : 'bg-emerald-950 text-emerald-400'}`;
+            iconDiv.innerHTML = sender === 'user' ? '<i data-lucide="user" class="w-4 h-4"></i>' : '<i data-lucide="bot" class="w-4 h-4"></i>';
+
+            const msgDiv = document.createElement('div');
+            msgDiv.className = `p-3 rounded-2xl text-xs leading-relaxed ${sender === 'user' ? 'bg-emerald-950 border border-emerald-800 text-white rounded-tr-none' : 'bg-dark-900 border border-dark-700 text-gray-300 rounded-tl-none'}`;
+            
+            // Basic markdown parser replacement for bold **text** tags inside chatbot responses
+            msgDiv.innerHTML = text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+
+            container.appendChild(iconDiv);
+            container.appendChild(msgDiv);
+            chatBox.appendChild(container);
+            
+            // Re-render new icons
+            lucide.createIcons();
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+
+        function renderLoadingBubble(id) {
+            const chatBox = document.getElementById('chatHistory');
+            const container = document.createElement('div');
+            container.id = id;
+            container.className = 'flex gap-3 max-w-[85%]';
+
+            container.innerHTML = `
+                <div class="w-8 h-8 rounded-lg bg-emerald-950 flex items-center justify-center text-emerald-400 flex-shrink-0">
+                    <i data-lucide="bot" class="w-4 h-4"></i>
+                </div>
+                <div class="bg-dark-900 border border-dark-700 p-3 rounded-2xl rounded-tl-none flex items-center gap-1.5 py-4">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-bounce" style="animation-delay: 0.1s"></span>
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-bounce" style="animation-delay: 0.2s"></span>
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-bounce" style="animation-delay: 0.3s"></span>
+                </div>
+            `;
+            chatBox.appendChild(container);
+            lucide.createIcons();
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+
+        function removeBubble(id) {
+            const bubble = document.getElementById(id);
+            if (bubble) bubble.remove();
+        }
+
+        // Dynamic Accordion System Logic
+        function toggleAccordion(button) {
+            const item = button.parentElement;
+            const content = item.querySelector('.accordion-content');
+            const icon = button.querySelector('.accordion-icon i');
+
+            // Find currently active content
+            const allItems = document.querySelectorAll('.accordion-item');
+            
+            // Check if selected item is already open
+            const isOpen = content.classList.contains('open');
+
+            // Close all items
+            allItems.forEach(el => {
+                const innerContent = el.querySelector('.accordion-content');
+                const innerIcon = el.querySelector('.accordion-icon i');
+                if (innerContent) {
+                    innerContent.style.maxHeight = '0px';
+                    innerContent.classList.remove('open');
+                }
+                if (innerIcon) {
+                    innerIcon.style.transform = 'rotate(0deg)';
+                }
+            });
+
+            // If selected item wasn't open, open it
+            if (!isOpen) {
+                content.classList.add('open');
+                content.style.maxHeight = content.scrollHeight + 'px';
+                if (icon) {
+                    icon.style.transform = 'rotate(180deg)';
+                }
+            }
+        }
+
+        // Initialize accordion default open states
+        window.addEventListener('DOMContentLoaded', () => {
+            const initialOpen = document.querySelector('.accordion-content.open');
+            if (initialOpen) {
+                initialOpen.style.maxHeight = initialOpen.scrollHeight + 'px';
+                const initialIcon = initialOpen.parentElement.querySelector('.accordion-icon i');
+                if (initialIcon) {
+                    initialIcon.style.transform = 'rotate(180deg)';
+                }
+            }
+        });
+
+        // Ambient Background Canvas Animation Loop
+        const canvas = document.getElementById('ambientCanvas');
+        const ctx = canvas.getContext('2d');
+
+        let particlesArray = [];
+        const numberOfParticles = 35;
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2 + 0.5;
+                this.speedX = Math.random() * 0.4 - 0.2;
+                this.speedY = Math.random() * 0.4 - 0.2;
+                this.opacity = Math.random() * 0.5 + 0.2;
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+
+                if (this.x < 0 || this.x > canvas.width) this.speedX *= -1;
+                if (this.y < 0 || this.y > canvas.height) this.speedY *= -1;
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(16, 185, 129, ${this.opacity})`;
+                ctx.fill();
+            }
+        }
+
+        function init() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            particlesArray = [];
+            for (let i = 0; i < numberOfParticles; i++) {
+                particlesArray.push(new Particle());
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = 0; i < particlesArray.length; i++) {
+                particlesArray[i].update();
+                particlesArray[i].draw();
+            }
+            // Draw interactive light connections between close particles
+            for (let i = 0; i < particlesArray.length; i++) {
+                for (let j = i + 1; j < particlesArray.length; j++) {
+                    const dx = particlesArray[i].x - particlesArray[j].x;
+                    const dy = particlesArray[i].y - particlesArray[j].y;
+                    const distance = Math.sqrt(dx * dx + dy * dy);
+
+                    if (distance < 150) {
+                        ctx.beginPath();
+                        ctx.strokeStyle = `rgba(52, 211, 153, ${0.15 - (distance / 150) * 0.15})`;
+                        ctx.lineWidth = 0.5;
+                        ctx.moveTo(particlesArray[i].x, particlesArray[i].y);
+                        ctx.lineTo(particlesArray[j].x, particlesArray[j].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+            requestAnimationFrame(animate);
+        }
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+
+        // Start Ambient Loop
+        init();
+        animate();
+    </script>
+</body>
+</html>
